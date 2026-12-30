@@ -1,0 +1,71 @@
+---
+import { aboutFacts, aboutParagraphs, nowItems } from '../data/site';
+---
+
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="section-label"><span class="section-index">01</span>ABOUT</p>
+      <h2 class="section-title">关于我</h2>
+      <p class="section-desc">一个普通程序员的十一年，和一些还没写完的计划。</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text" data-reveal>
+        {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+        <div class="about-facts">
+          {aboutFacts.map((fact) => (
+            <div class="fact">
+              <strong>{fact.value}<span>{fact.suffix}</span></strong>
+              <p>{fact.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="about-side">
+        <aside class="about-card" data-reveal aria-label="个人档案">
+          <div class="code-head">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-name">profile.json</span>
+          </div>
+          <pre class="code-body"><code><span class="code-brace">&#123;</span>
+  <span class="code-key">"name"</span>: <span class="code-str">"qizhenshuai"</span>,
+  <span class="code-key">"role"</span>: <span class="code-str">"后端开发工程师"</span>,
+  <span class="code-key">"location"</span>: <span class="code-str">"山东 · 济南"</span>,
+  <span class="code-key">"current"</span>: <span class="code-str">"Go + Java 开发"</span>,
+  <span class="code-key">"experience"</span>: <span class="code-str">"北漂 11 年 / 大厂 6 年"</span>,
+  <span class="code-key">"stack"</span>: <span class="code-bracket">[</span><span class="code-str">"Go"</span>, <span class="code-str">"Java"</span>, <span class="code-str">"React"</span>, <span class="code-str">"Lua"</span><span class="code-bracket">]</span>,
+  <span class="code-key">"status"</span>: <span class="code-str">"开放交流"</span>
+<span class="code-brace">&#125;</span></code></pre>
+        </aside>
+
+        <div class="now-card" data-reveal>
+          <p class="now-label"><span class="status-dot" aria-hidden="true"></span>NOW · 近况</p>
+          <ul class="now-list" role="list">
+            {nowItems.map((item) => (
+              <li>
+                <span>{item.label}</span>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <blockquote class="about-quote" data-reveal>
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <div>
+        <p class="quote-label">关于这个网站</p>
+        <p>罗振宇说，每个人都要有自己的个人网站。我挺喜欢这个说法——不为什么宏大的目标，只是想留一块自己的地方，记录技术与生活，慢慢更新。</p>
+        <ul class="quote-meta" role="list">
+          <li>Astro 静态生成</li>
+          <li>深浅双主题</li>
+          <li>响应式适配</li>
+        </ul>
+      </div>
+    </blockquote>
+  </div>
+</section>

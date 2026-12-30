@@ -1,0 +1,71 @@
+---
+import { heroMeta, profile, profileFacts } from '../data/site';
+---
+
+<section class="hero" id="hero">
+  <div class="page-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <p class="hero-eyebrow" data-reveal>
+      <span class="status-dot" aria-hidden="true"></span>
+      HELLO, WORLD · 写代码，也记录生活
+    </p>
+
+    <h1 data-reveal>北漂十一年，<br /><span class="gradient-text">回济南写 Go</span>。</h1>
+
+    <p class="hero-lead" data-reveal>
+      一名全栈开发工程师。从 React 起步，一路写到 Go 和 Java；2026 年 7 月结束十一年北漂，回到济南，现在在本地一家公司写 Go + Java。
+    </p>
+
+    <div class="hero-actions" data-reveal>
+      <a class="btn btn-primary" href="#about">
+        认识我
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+      <a class="btn btn-ghost" href={profile.github} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 19c-4.3 1.4-4.3-2.2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.9 5.4 3.2 5.4 3.2a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.6c0 4.6 2.7 5.7 5.5 6-.4.4-.6 1-.5 2V22" />
+        </svg>
+        GitHub
+      </a>
+    </div>
+
+    <ul class="hero-meta" role="list" data-reveal>
+      {heroMeta.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <aside class="profile-bar" data-reveal aria-label="个人速览">
+      <div class="profile-main">
+        <img
+          class="profile-avatar"
+          src={profile.avatar}
+          alt="qizhenshuai 的头像"
+          width="56"
+          height="56"
+        />
+        <div>
+          <p class="profile-name">{profile.name}</p>
+          <p class="profile-role">Go + Java 开发 · 济南</p>
+        </div>
+      </div>
+
+      <p class="profile-quote">“{profile.tagline}”</p>
+
+      <dl class="profile-facts">
+        {profileFacts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  </div>
+</section>

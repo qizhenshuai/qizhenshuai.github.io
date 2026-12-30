@@ -1,0 +1,19 @@
+---
+interface Props {
+  prefix?: string;
+}
+
+const { prefix = '' } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">© 2026 qizhenshuai · 写 Go，也写生活。</p>
+    <p class="footer-tech">Astro 静态生成 · 零客户端框架 · GitHub Pages</p>
+    <a class="footer-top" href={`${prefix}#hero`} aria-label="回到顶部">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </a>
+  </div>
+</footer>

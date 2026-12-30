@@ -1,0 +1,29 @@
+---
+import { timeline } from '../data/site';
+---
+
+<section class="section journey" id="journey">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="section-label"><span class="section-index">04</span>JOURNEY</p>
+      <h2 class="section-title">时间线</h2>
+      <p class="section-desc">十一年北漂，一站济南，故事还在继续。</p>
+    </div>
+
+    <ol class="timeline">
+      {timeline.map((item) => (
+        <li class:list={['timeline-item', { 'is-now': item.now }]} data-reveal>
+          <div class="tl-head">
+            <span class="tl-date">{item.date}</span>
+            {item.now && <span class="tl-badge">NOW</span>}
+          </div>
+          <h3 class="tl-title">{item.title}</h3>
+          <p class="tl-text">{item.text}</p>
+          <ul class="tl-tags" role="list">
+            {item.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

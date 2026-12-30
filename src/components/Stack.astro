@@ -1,0 +1,43 @@
+---
+import { stackGroups, stackNote } from '../data/site';
+---
+
+<section class="section stack" id="stack">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="section-label"><span class="section-index">02</span>STACK</p>
+      <h2 class="section-title">技术栈</h2>
+      <p class="section-desc">按前端与后端归类，都是项目里真正上手用过的。</p>
+    </div>
+
+    <div class="stack-groups">
+      {stackGroups.map((group) => (
+        <div class={`stack-group stack-group--${group.key}`} data-reveal>
+          <div class="group-head">
+            <div class="group-title">
+              <span class="group-dot" aria-hidden="true"></span>
+              <h3>{group.title}</h3>
+            </div>
+            <span class="group-meta">{group.en} · {group.items.length}</span>
+          </div>
+          <p class="group-desc">{group.desc}</p>
+
+          <ul class="stack-grid" role="list">
+            {group.items.map((item) => (
+              <li class:list={['stack-card', { 'is-featured': item.featured }]}>
+                <div class="stack-top">
+                  <span class="stack-icon" aria-hidden="true">{item.icon}</span>
+                  {item.badge && <span class="stack-badge">{item.badge}</span>}
+                </div>
+                <h4 class="stack-name">{item.name}</h4>
+                <p class="stack-desc">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="stack-note" data-reveal>{stackNote}</p>
+  </div>
+</section>
